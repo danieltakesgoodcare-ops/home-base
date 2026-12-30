@@ -1,0 +1,57 @@
+{
+ "nodes": [
+  {
+   "id": "a",
+   "type": "file",
+   "file": "Dashboard.md",
+   "x": 0,
+   "y": 0,
+   "width": 260,
+   "height": 90
+  },
+  {
+   "id": "b",
+   "type": "file",
+   "file": "Queue Board.md",
+   "x": -340,
+   "y": 200,
+   "width": 260,
+   "height": 90
+  },
+  {
+   "id": "c",
+   "type": "file",
+   "file": "Projects Index.md",
+   "x": 340,
+   "y": 200,
+   "width": 260,
+   "height": 90
+  },
+  {
+   "id": "d",
+   "type": "text",
+   "text": "**AI helpers**\nread and write these notes",
+   "x": 0,
+   "y": 400,
+   "width": 260,
+   "height": 90
+  }
+ ],
+ "edges": [
+  {
+   "id": "1",
+   "fromNode": "a",
+   "toNode": "b"
+  },
+  {
+   "id": "2",
+   "fromNode": "a",
+   "toNode": "c"
+  },
+  {
+   "id": "3",
+   "fromNode": "d",
+   "toNode": "b"
+  }
+ ]
+}

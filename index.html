@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Your own start page: all your links in one place, and a map of your notes. No server, no account.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src * data: blob:; connect-src *; object-src 'none'; base-uri 'none'">
+<meta name="theme-color" content="#070a12">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Home Base</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<header>
+  <div><h1 id="title">Home Base</h1><p id="hello"></p></div>
+  <time id="clock"></time>
+</header>
+<nav aria-label="Views"><button data-view="links">Links</button><button data-view="map">Map</button><button data-view="brain">Brain</button><span></span><button id="edit" aria-pressed="false">Edit</button><button id="open-settings">Settings</button></nav>
+<main>
+  <section id="links">
+    <form id="find"><input id="q" type="search" placeholder="Find a link or search the web" aria-label="Find a link or search the web" autocomplete="off"></form>
+    <div id="groups"></div>
+    <div id="start" hidden><h2>What do you use?</h2><p>Tap what you want on your page. You can change everything later.</p><div id="picks"></div><button class="main" id="start-done">Done</button></div>
+  </section>
+  <section id="map" hidden><svg id="mind" role="img" aria-label="A map of your links"></svg></section>
+  <section id="brain" hidden>
+    <div id="brain-start"><h2>See your notes as a map</h2><p>Open a folder of Markdown notes, like an Obsidian vault. Notes that link to each other with [[double brackets]] are connected. The files stay on your device.</p>
+      <p><button class="main" id="b-open">Open a folder</button> <button id="b-again" hidden></button> <button id="b-demo">Try it with example notes</button></p><input id="b-files" type="file" multiple hidden></div>
+    <div id="brain-on" hidden><div class="bar"><input id="b-q" type="search" placeholder="Search your notes" aria-label="Search your notes"><button id="b-tasks">To do</button><button id="b-new">New note</button><button id="b-close">Close folder</button></div>
+      <div class="split"><canvas id="graph" aria-label="Map of your notes"></canvas><article id="note" tabindex="-1"></article></div></div>
+  </section>
+</main>
+<dialog id="box"><form method="dialog"></form></dialog>
+<div id="toast" role="status"></div>
+<script src="base.js"></script><script src="app.js"></script><script src="brain.js"></script>
+</body>
+</html>
