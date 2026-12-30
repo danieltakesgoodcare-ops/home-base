@@ -6,13 +6,19 @@ Your own start page: every site and app you use in one place, a map of it all, a
 
 ![Links in groups, with a search box](docs/links.png)
 
+## Two ways to use it
+
+**No home lab? Start here.** [Open the page](https://danieltakesgoodcare-ops.github.io/home-base/) and tap the sites you use. There's nothing to install and no server. Your links stay in your browser.
+
+**Got a home lab? Start here.** Run your own copy on your server, type its address, tick your apps, and each one gets a light that shows if it's on: [the guide for home labs](docs/homelab.md), about five minutes.
+
 ## What it does
 
 - **Links your way.** Tap the sites you use, add your own, sort them into groups, drag them around. Search finds a link, or searches the web.
 - **Map.** The same links as a mind map. Tap a dot to open it.
 - **Brain.** Open a folder of Markdown notes, like an [Obsidian](https://obsidian.md) vault. You see how your notes connect, read them, search them, and tick off every to-do in one list. In Chrome or Edge on a computer you can also edit notes and add new ones. In other browsers you can only read them.
 - **On all your devices.** Settings > **Copy to another device** gives you a link with your setup in it. Changes don't sync by themselves, so copy again after a change.
-- **For home labs:** type your server's address, tick your apps (TrueNAS, Jellyfin, Immich, Home Assistant, Pi-hole and more), and each one gets a light that shows if it's on. **[Guide for home labs](docs/homelab.md)**
+- **For home labs:** add TrueNAS, Jellyfin, Immich, Home Assistant, Pi-hole and more in one step, each with a light.
 - **Works offline** after the first visit, and installs like an app (Chrome and Edge: Install. iPhone: Share > Add to Home Screen).
 
 ![A map of notes with one note open](docs/brain.png)
