@@ -12,7 +12,7 @@ Your own start page: every site and app you use in one place, a map of it all, a
 - **Map.** The same links as a mind map. Tap a dot to open it.
 - **Brain.** Open a folder of Markdown notes, like an [Obsidian](https://obsidian.md) vault. You see how your notes connect, read them, search them, and tick off every to-do in one list. In Chrome or Edge on a computer you can also edit notes and add new ones. In other browsers you can only read them.
 - **On all your devices.** Settings > **Copy to another device** gives you a link with your setup in it. Changes don't sync by themselves, so copy again after a change.
-- **For home servers too, if you have one.** Add addresses like `192.168.1.20:8096` and turn on the light that shows whether it's on.
+- **For home labs:** type your server's address, tick your apps (TrueNAS, Jellyfin, Immich, Home Assistant, Pi-hole and more), and each one gets a light that shows if it's on. **[Guide for home labs](docs/homelab.md)**
 - **Works offline** after the first visit, and installs like an app (Chrome and Edge: Install. iPhone: Share > Add to Home Screen).
 
 ![A map of notes with one note open](docs/brain.png)

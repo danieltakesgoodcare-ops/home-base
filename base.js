@@ -8,6 +8,10 @@
   function clean(d) { const s = start(); if (!d || typeof d !== "object" || !Array.isArray(d.groups)) return null;
     const groups = d.groups.slice(0, 30).map((g) => ({ name: clip(g && g.name, 40) || "Links", links: (Array.isArray(g && g.links) ? g.links : []).slice(0, 100).map((l) => ({ name: clip(l && l.name, 60), url: address(l && l.url), icon: clip(l && l.icon, 8), check: !!(l && l.check) })).filter((l) => l.url).map((l) => ({ ...l, name: l.name || new URL(l.url).hostname || l.url })) }));
     return { v: 1, name: clip(d.name, 40), title: clip(d.title, 40) || s.title, look: d.look === "light" ? "light" : "dark", color: ["blue", "green", "orange", "pink"].includes(d.color) ? d.color : "blue", search: ["duckduckgo", "google", "bing"].includes(d.search) ? d.search : "duckduckgo", groups: groups.length ? groups : s.groups }; }
+  /** Apps people run at home, with the port each one normally uses. */
+  const LAB = [["TrueNAS", "/ui/", "🗄️"], ["Proxmox", "https:8006", "🖥️"], ["Unraid", "/", "🗄️"], ["Synology", ":5000", "🗄️"], ["Portainer", "https:9443", "📦"], ["Jellyfin", ":8096", "🎬"], ["Plex", ":32400/web", "🎬"], ["Immich", ":2283", "📷"], ["Nextcloud", ":8080", "☁️"], ["Home Assistant", ":8123", "🏠"], ["Pi-hole", "/admin/", "🛡️"], ["AdGuard Home", ":3000", "🛡️"], ["Uptime Kuma", ":3001", "💓"], ["Grafana", ":3000", "📈"], ["Open WebUI", ":3000", "🧠"], ["Paperless", ":8000", "📄"]];
+  /** A server's name and an app -> its usual address. host: "192.168.1.20" or "nas.local" */
+  function lab(host, name) { const h = String(host ?? "").trim().replace(/^https?:\/\//i, "").replace(/[/:].*$/, ""), a = LAB.find((x) => x[0] === name); if (!a || !/^[a-z\d]([a-z\d.-]*[a-z\d])?$/i.test(h)) return null; const s = a[1].startsWith("https:"); return { name, icon: a[2], check: true, url: address(s ? `https://${h}:${a[1].slice(6)}` : `http://${h}${a[1]}`) }; }
   const pack = (d) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   function unpack(s) { try { return clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0))))); } catch { return null; } }
   /** Links around their group, groups around the middle. Every place depends only on the numbers, so the map doesn't jump. */
@@ -23,5 +27,5 @@
   const tasks = (files) => files.flatMap((f) => f.text.split("\n").flatMap((l, line) => { const m = /^\s*(?:[-*+]|\d+\.)\s+\[ \]\s+(.+)$/.exec(l); return m ? [{ path: f.path, line, text: m[1].trim() }] : []; }));
   /** Ticks one line, if it's still the line you saw. */
   function tick(text, line, was, on) { const L = text.split("\n"); if (L[line] === undefined || !L[line].includes(was)) return null; const n = L[line].replace(/\[[ xX]\]/, on ? "[x]" : "[ ]"); if (n === L[line]) return null; L[line] = n; return L.join("\n"); }
-  const api = { address, start, clean, pack, unpack, mind, graph, tasks, tick }; if (typeof module !== "undefined") module.exports = api; else root.Base = api;
+  const api = { address, start, clean, pack, unpack, mind, graph, tasks, tick, LAB, lab }; if (typeof module !== "undefined") module.exports = api; else root.Base = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

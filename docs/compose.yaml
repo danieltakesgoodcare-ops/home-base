@@ -1,0 +1,10 @@
+# Serves the Home Base page on your home network, port 8085. Keep it private: there's no login.
+services:
+  home-base:
+    image: nginx:1.29-alpine
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/var/cache/nginx", "/run"]
+    security_opt: ["no-new-privileges:true"]
+    ports: ["8085:80"]
+    volumes: ["..:/usr/share/nginx/html:ro"]   # the folder of this project

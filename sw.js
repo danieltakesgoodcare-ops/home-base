@@ -1,5 +1,5 @@
 "use strict"; // The page opens without internet. The newest version comes the next time.
-const BOX = "home-base-1", FILES = ["./", "style.css", "base.js", "app.js", "brain.js", "manifest.json", "icon-192.png"];
+const BOX = "home-base-2", FILES = ["./", "style.css", "base.js", "app.js", "brain.js", "manifest.json", "icon-192.png"];
 addEventListener("install", (e) => e.waitUntil(caches.open(BOX).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" })))).then(() => skipWaiting())));
 addEventListener("activate", (e) => e.waitUntil(caches.keys().then((L) => Promise.all(L.filter((k) => k.startsWith("home-base-") && k !== BOX).map((k) => caches.delete(k)))).then(() => clients.claim())));
 addEventListener("fetch", (e) => { const u = new URL(e.request.url); if (e.request.method !== "GET" || u.origin !== location.origin) return; e.respondWith(caches.open(BOX).then(async (c) => { const have = await c.match(e.request, { ignoreSearch: true }), net = fetch(e.request).then((r) => { if (r.ok) c.put(e.request, r.clone()); return r; }); if (!have) return net; e.waitUntil(net.catch(() => {})); return have; })); });
