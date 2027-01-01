@@ -2,7 +2,9 @@
 
 Your own start page: every site and app you use in one place, a map of it all, and your notes as a brain you can click through. You set it up by tapping. **No server, no account, no code.**
 
-**[Open Home Base](https://danieltakesgoodcare-ops.github.io/home-base/)**
+**[Open Home Base](https://danieltakesgoodcare-ops.github.io/home-base/)** · **[▶ Watch the start-to-finish tour](https://danieltakesgoodcare-ops.github.io/home-base/docs/tour.html)** ([direct video](docs/tour.mp4))
+
+[![Watch the Home Base start-to-finish tour](docs/tour.jpg)](https://danieltakesgoodcare-ops.github.io/home-base/docs/tour.html)
 
 ![Links in groups, with a search box](docs/links.png)
 
