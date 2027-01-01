@@ -1,0 +1,9 @@
+{
+  "id": "ai-brain-map",
+  "name": "AI Brain Map",
+  "version": "0.2.0",
+  "minAppVersion": "1.5.0",
+  "description": "One map of every AI chat and note in this vault. It only reads, and stays on your device.",
+  "author": "danieltakesgoodcare-ops",
+  "isDesktopOnly": false
+}

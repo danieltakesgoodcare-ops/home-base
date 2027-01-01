@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Every note and AI chat on one map. The files stay on your device.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0b101b">
+<link rel="icon" href="../icon-192.png">
+<title>Brain map</title>
+<link rel="stylesheet" href="ai-brain-map/styles.css">
+<style>html,body{margin:0;height:100%;background:#0b101b;color:#edf3ff}#map{height:100dvh}#start{max-width:540px;margin:0 auto;padding:16vh 20px;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}#start h1{margin:0 0 8px;font-size:32px}#start button{font:inherit;font-weight:600;min-height:46px;padding:0 20px;border:0;border-radius:12px;background:#edf3ff;color:#0b101b;cursor:pointer}#start :focus-visible{outline:2px solid #5bd4ff;outline-offset:3px}#start a{color:#5bd4ff}#say{color:#9aa8c4;min-height:1.5em}[hidden]{display:none!important}</style>
+</head>
+<body>
+<main id="start"><h1>Brain map</h1>
+  <p>Choose a folder of Markdown notes, like your Obsidian vault, and see every note and AI chat on one map. The files stay on this device.</p>
+  <p><button id="pick">Choose a folder</button></p><p id="say" role="status"></p><input id="files" type="file" webkitdirectory multiple hidden>
+  <p><a href="https://github.com/danieltakesgoodcare-ops/home-base/blob/main/docs/brain-map.md">How it sorts your notes, and how to get it into Obsidian</a><br><a href="../">Back to Home Base</a></p></main>
+<div id="map" hidden></div>
+<script src="page.js"></script><script src="ai-brain-map/main.js"></script>
+</body>
+</html>

@@ -19,6 +19,7 @@ Your own start page: every site and app you use in one place, a map of it all, a
 - **Links your way.** Tap the sites you use, add your own, sort them into groups, drag them around. Search finds a link, or searches the web.
 - **Map.** The same links as a mind map. Tap a dot to open it.
 - **Brain.** Open a folder of Markdown notes, like an [Obsidian](https://obsidian.md) vault. You see how your notes connect, read them, search them, and tick off every `- [ ]` to-do in one list. In Chrome or Edge on a computer (over `https://` or `http://localhost`) you can also edit notes and add new ones. In other browsers, on phones, or over plain LAN `http://` you can only read them.
+- **Brain map.** Many notes, or chats with several AI tools? The [brain map](docs/brain-map.md) sorts them into your projects, in the browser or as an Obsidian plugin.
 - **On all your devices.** Settings > **Copy to another device** gives you a link with your setup in it. Changes don't sync by themselves, so copy again after a change.
 - **For home labs:** add TrueNAS, Jellyfin, Immich, Home Assistant, Pi-hole and more in one step, each with a light.
 - **Works offline** after the first visit, and installs like an app (Chrome and Edge: Install. iPhone: Share > Add to Home Screen) when opened over `https://` or `http://localhost`.
@@ -42,6 +43,7 @@ Fork this repo and turn on GitHub Pages, or put the files on any web server. If 
 ```
 python -m http.server 8080        # Windows (use python3 on Mac/Linux), then open http://localhost:8080
 node tests/base_test.js           # unit tests (Node 20+)
+node tests/brain_map_test.js
 node tests/page_test.mjs          # browser tests (Node 22+; set CHROME=/path/to/chrome on Mac/Linux)
 ```
 
