@@ -16,10 +16,10 @@ Your own start page: every site and app you use in one place, a map of it all, a
 
 - **Links your way.** Tap the sites you use, add your own, sort them into groups, drag them around. Search finds a link, or searches the web.
 - **Map.** The same links as a mind map. Tap a dot to open it.
-- **Brain.** Open a folder of Markdown notes, like an [Obsidian](https://obsidian.md) vault. You see how your notes connect, read them, search them, and tick off every to-do in one list. In Chrome or Edge on a computer you can also edit notes and add new ones. In other browsers you can only read them.
+- **Brain.** Open a folder of Markdown notes, like an [Obsidian](https://obsidian.md) vault. You see how your notes connect, read them, search them, and tick off every `- [ ]` to-do in one list. In Chrome or Edge on a computer (over `https://` or `http://localhost`) you can also edit notes and add new ones. In other browsers, on phones, or over plain LAN `http://` you can only read them.
 - **On all your devices.** Settings > **Copy to another device** gives you a link with your setup in it. Changes don't sync by themselves, so copy again after a change.
 - **For home labs:** add TrueNAS, Jellyfin, Immich, Home Assistant, Pi-hole and more in one step, each with a light.
-- **Works offline** after the first visit, and installs like an app (Chrome and Edge: Install. iPhone: Share > Add to Home Screen).
+- **Works offline** after the first visit, and installs like an app (Chrome and Edge: Install. iPhone: Share > Add to Home Screen) when opened over `https://` or `http://localhost`.
 
 ![A map of notes with one note open](docs/brain.png)
 
@@ -31,16 +31,16 @@ Clearing the browser's data deletes your links, so use Settings > **Save as a fi
 
 ## Let your AI keep the notes
 
-This started as the page for my AI helpers. They forget everything between chats, so they write down what's done, what's next and what needs me, in plain Markdown files. I open the same folder and see it all. The files in [`template`](template) are a start: put them in a folder, open it in **Brain**, and tell your AI to read `Queue Board.md` first and to update it when a job is done.
+This started as the page for my AI helpers. They forget everything between chats, so they write down what's done, what's next and what needs me, in plain Markdown files. I open the same folder and see it all. The files in [`template`](template) are a start: put them in a folder, open it in **Brain**, and tell your AI to read `Queue Board.md` first and to update it when a job is done. (Note: `Map.canvas` and Obsidian Tasks blocks are optional extras for Obsidian; Brain reads `.md` notes and `- [ ]` checkboxes directly.)
 
 ## Run your own copy
 
 Fork this repo and turn on GitHub Pages, or put the files on any web server. If you want the light to work for `http://` addresses at home, open the page over `http://` too: browsers don't let an `https://` page check them.
 
 ```
-python -m http.server 8080        # then open http://localhost:8080
-node tests/base_test.js           # the rules behind the page
-node tests/page_test.mjs          # the real page in a hidden browser (needs Edge or Chrome)
+python -m http.server 8080        # Windows (use python3 on Mac/Linux), then open http://localhost:8080
+node tests/base_test.js           # unit tests (Node 20+)
+node tests/page_test.mjs          # browser tests (Node 22+; set CHROME=/path/to/chrome on Mac/Linux)
 ```
 
 Tested in Edge on Windows, also at phone size. Not tested yet on a real iPhone, a Mac or in Firefox. If something is off, please open an issue.

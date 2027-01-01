@@ -2,7 +2,7 @@
 (function (root) {
   const clip = (s, n) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, n);
   /** An address somebody typed -> a safe one, or "". Only web pages, mail and phone: never javascript: */
-  function address(s) { s = String(s ?? "").trim(); if (!s) return ""; if (/^(mailto|tel):[^\s]+$/i.test(s)) return s; if (!/^[a-z][a-z\d+.-]*:\/\//i.test(s)) { if (/^[a-z][a-z\d+.-]*:(?!\d)/i.test(s)) return ""; s = (/^(localhost|\d+\.\d+\.\d+\.\d+|[^/.]+)(:\d+)?(\/|$)/i.test(s) ? "http://" : "https://") + s; } try { const u = new URL(s); return /^https?:$/.test(u.protocol) && !u.username && !u.password ? u.href : ""; } catch { return ""; } }
+  function address(s) { s = String(s ?? "").trim(); if (!s) return ""; if (/^(mailto|tel):[^\s]+$/i.test(s)) return s; if (!/^[a-z][a-z\d+.-]*:\/\//i.test(s)) { if (/^[a-z][a-z\d+.-]*:(?!\d)/i.test(s)) return ""; s = (/^(localhost|\d+\.\d+\.\d+\.\d+|\[[^\]]+\]|[^/.]+|[^/]+\.(local|lan|home|home\.arpa|internal))(:\d+)?(\/|$)/i.test(s) ? "http://" : "https://") + s; } try { const u = new URL(s); return /^https?:$/.test(u.protocol) && !u.username && !u.password ? u.href : ""; } catch { return ""; } }
   const start = () => ({ v: 1, name: "", title: "Home Base", look: "dark", color: "blue", search: "duckduckgo", groups: [{ name: "My links", links: [] }] });
   /** Anything -> a page that can be shown. Used for what is stored and for what comes in from a file or a link. */
   function clean(d) { const s = start(); if (!d || typeof d !== "object" || !Array.isArray(d.groups)) return null;
@@ -12,7 +12,7 @@
   const LAB = [["TrueNAS", "/ui/", "🗄️"], ["Proxmox", "https:8006", "🖥️"], ["Unraid", "/", "🗄️"], ["Synology", ":5000", "🗄️"], ["Portainer", "https:9443", "📦"], ["Jellyfin", ":8096", "🎬"], ["Plex", ":32400/web", "🎬"], ["Immich", ":2283", "📷"], ["Nextcloud", ":8080", "☁️"], ["Home Assistant", ":8123", "🏠"], ["Pi-hole", "/admin/", "🛡️"], ["AdGuard Home", ":3000", "🛡️"], ["Uptime Kuma", ":3001", "💓"], ["Grafana", ":3000", "📈"], ["Open WebUI", ":3000", "🧠"], ["Paperless", ":8000", "📄"]];
   /** A server's name and an app -> its usual address. host: "192.168.1.20" or "nas.local" */
   function lab(host, name) { const h = String(host ?? "").trim().replace(/^https?:\/\//i, "").replace(/[/:].*$/, ""), a = LAB.find((x) => x[0] === name); if (!a || !/^[a-z\d]([a-z\d.-]*[a-z\d])?$/i.test(h)) return null; const s = a[1].startsWith("https:"); return { name, icon: a[2], check: true, url: address(s ? `https://${h}:${a[1].slice(6)}` : `http://${h}${a[1]}`) }; }
-  const pack = (d) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const pack = (d) => { const b = new TextEncoder().encode(JSON.stringify(d)); let bin = ""; for (let i = 0; i < b.length; i += 8192) bin += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
   function unpack(s) { try { return clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0))))); } catch { return null; } }
   /** Links around their group, groups around the middle. Every place depends only on the numbers, so the map doesn't jump. */
   function mind(groups, w, h) { const L = groups.filter((g) => g.links.length), cx = w / 2, cy = h / 2, all = L.reduce((n, g) => n + g.links.length + 1, 0), out = []; let a = -Math.PI / 2;

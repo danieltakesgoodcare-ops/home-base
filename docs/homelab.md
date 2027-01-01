@@ -16,6 +16,8 @@ docker compose up -d
 
 Then open `http://<your server>:8085`. On TrueNAS, Unraid or Portainer you can paste [`compose.yaml`](compose.yaml) instead, after you change the folder in it to where you cloned the project. No Docker? Any web server can serve the folder.
 
+> **Note about plain `http://`:** When opened via a LAN IP (`http://192.168...`), browsers disable offline app install (service worker), direct clipboard copy, and Brain note editing. To keep those features on a server, serve it over HTTPS (for example via Tailscale Serve or a reverse proxy) — though browsers won't let an `https://` page ping plain `http://` apps.
+
 ## 2. Add your apps
 
 1. On the first page, press **I have a home lab** (later: **Edit**, then **+ Home lab apps**).
